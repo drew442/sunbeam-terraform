@@ -21,6 +21,7 @@ init:
 check: init
 	terraform fmt -check -recursive
 	terraform validate
+	terraform test
 
 clean:
 	find . -name .terraform -type d | xargs rm -rf
