@@ -2485,7 +2485,7 @@ resource "juju_integration" "images-sync-to-keystone" {
 }
 
 resource "juju_integration" "images-sync-to-keystone-external" {
-  count      = var.enable-images-sync && var.is-secondary-region ? 1 : 0
+  count      = var.enable-images-sync && var.is-secondary-region && var.external-keystone-endpoints-offer-url != null ? 1 : 0
   model_uuid = juju_model.sunbeam.uuid
 
   application {
@@ -2545,7 +2545,7 @@ resource "juju_integration" "images-sync-to-keystone-cacert" {
 }
 
 resource "juju_integration" "images-sync-to-keystone-cacert-external" {
-  count      = var.enable-images-sync && var.is-secondary-region ? 1 : 0
+  count      = var.enable-images-sync && var.is-secondary-region && var.external-cert-distributor-offer-url != null ? 1 : 0
   model_uuid = juju_model.sunbeam.uuid
 
   application {
