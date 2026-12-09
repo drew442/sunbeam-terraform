@@ -1011,7 +1011,7 @@ resource "juju_integration" "ceilometer-to-keystone" {
 }
 
 resource "juju_integration" "ceilometer-to-keystone-external" {
-  count      = var.enable-telemetry && var.is-secondary-region ? 1 : 0
+  count      = var.enable-telemetry && var.is-secondary-region && var.external-keystone-offer-url != null ? 1 : 0
   model_uuid = juju_model.sunbeam.uuid
 
   application {
@@ -1041,7 +1041,7 @@ resource "juju_integration" "ceilometer-to-keystone-cacert" {
 }
 
 resource "juju_integration" "ceilometer-to-keystone-cacert-external" {
-  count      = var.enable-telemetry && var.is-secondary-region ? 1 : 0
+  count      = var.enable-telemetry && var.is-secondary-region && var.external-cert-distributor-offer-url != null ? 1 : 0
   model_uuid = juju_model.sunbeam.uuid
 
   application {
@@ -1125,7 +1125,7 @@ resource "juju_integration" "openstack-exporter-to-keystone" {
 }
 
 resource "juju_integration" "openstack-exporter-to-keystone-external" {
-  count      = var.enable-telemetry && var.is-secondary-region ? 1 : 0
+  count      = var.enable-telemetry && var.is-secondary-region && var.external-keystone-ops-offer-url != null ? 1 : 0
   model_uuid = juju_model.sunbeam.uuid
 
   application {
@@ -1155,7 +1155,7 @@ resource "juju_integration" "openstack-exporter-to-keystone-cacert" {
 }
 
 resource "juju_integration" "openstack-exporter-to-keystone-cacert-external" {
-  count      = var.enable-telemetry && var.is-secondary-region ? 1 : 0
+  count      = var.enable-telemetry && var.is-secondary-region && var.external-cert-distributor-offer-url != null ? 1 : 0
   model_uuid = juju_model.sunbeam.uuid
 
   application {
@@ -2250,7 +2250,7 @@ resource "juju_integration" "tempest-to-keystone" {
 }
 
 resource "juju_integration" "tempest-to-keystone-external" {
-  count      = var.enable-validation && var.is-secondary-region ? 1 : 0
+  count      = var.enable-validation && var.is-secondary-region && var.external-keystone-ops-offer-url != null ? 1 : 0
   model_uuid = juju_model.sunbeam.uuid
 
   application {
@@ -2281,7 +2281,7 @@ resource "juju_integration" "tempest-to-keystone-cacert" {
 
 
 resource "juju_integration" "tempest-to-keystone-cacert-external" {
-  count      = var.enable-validation && var.is-secondary-region ? 1 : 0
+  count      = var.enable-validation && var.is-secondary-region && var.external-cert-distributor-offer-url != null ? 1 : 0
   model_uuid = juju_model.sunbeam.uuid
 
   application {
